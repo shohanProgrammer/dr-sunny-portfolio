@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
+    "@tailwindcss/postcss": "^4.1.4",
     "@tiptap/extension-image": "^3.0.0",
     "@tiptap/extension-link": "^3.0.0",
     "@tiptap/pm": "^3.0.0",
@@ -23,6 +24,7 @@
     "@tiptap/starter-kit": "^3.0.0",
     "autoprefixer": "^10.4.21",
     "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.10.0",
     "framer-motion": "^12.7.4",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.487.0",
@@ -32,7 +34,6 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss": "^4.1.4",
-    "@tailwindcss/postcss": "^4.1.4",
     "typescript": "^5.8.3"
   },
   "devDependencies": {
