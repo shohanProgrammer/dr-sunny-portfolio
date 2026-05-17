@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Bio {
+  id             String  @id @default("main")
+  name           String  @default("Dr. Md. Sanwar Hossain")
+  qualifications String  @default("")
+  specialty      String  @default("Cardiology")
+  tagline        String  @default("Caring for Hearts with Expertise")
+  biography      String  @default("")
+  photoUrl       String  @default("")
+  experience     String  @default("15+")
+  patients       String  @default("10,000+")
+  awards         String  @default("20+")
+  ctaLink        String  @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Chamber {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  days      String
+  hours     String
+  phone     String
+  mapEmbed  String   @default("")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Advice {
+  id         String   @id @default(cuid())
+  title      String
+  excerpt    String
+  body       String
+  coverImage String   @default("")
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  content   String
+  rating    Int      @default(5)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactInfo {
+  id        String  @id @default("main")
+  phone     String  @default("")
+  email     String  @default("")
+  facebook  String  @default("")
+  youtube   String  @default("")
+  whatsapp  String  @default("")
+  instagram String  @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  url       String
+  caption   String   @default("")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}

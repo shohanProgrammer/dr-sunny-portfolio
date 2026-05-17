@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0c4a6e;
+  --color-primary-light: #0e7490;
+  --color-primary-dark: #082f49;
+  --color-accent: #14b8a6;
+  --color-accent-light: #2dd4bf;
+  --color-accent-dark: #0d9488;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-card: #ffffff;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-semibold rounded-xl
+           hover:bg-accent-dark transition-all duration-300 shadow-lg shadow-accent/25
+           hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-white text-primary font-semibold rounded-xl
+           border-2 border-primary/10 hover:border-primary/30 transition-all duration-300
+           hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-danger text-white font-medium rounded-lg
+           hover:bg-red-600 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-text-secondary font-medium rounded-lg
+           hover:bg-surface-alt transition-all duration-200;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-primary mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-text-secondary max-w-2xl;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg;
+  }
+
+  .card {
+    @apply bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden
+           hover:shadow-md transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface border border-border rounded-xl text-text
+           placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/30
+           focus:border-accent transition-all duration-200;
+  }
+
+  .admin-card {
+    @apply bg-card rounded-xl shadow-sm border border-border p-6;
+  }
+}
+
+/* TipTap Editor Styles */
+.tiptap-editor {
+  min-height: 300px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0 0 0.75rem 0.75rem;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.tiptap-editor:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.tiptap-editor h1 { font-size: 2rem; font-weight: 700; margin: 1.5rem 0 0.75rem; }
+.tiptap-editor h2 { font-size: 1.5rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+.tiptap-editor h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.tiptap-editor p { margin: 0.5rem 0; }
+.tiptap-editor ul { list-style: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+.tiptap-editor ol { list-style: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
+.tiptap-editor li { margin: 0.25rem 0; }
+.tiptap-editor blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--color-text-secondary);
+}
+.tiptap-editor strong { font-weight: 700; }
+.tiptap-editor em { font-style: italic; }
+.tiptap-editor a { color: var(--color-accent); text-decoration: underline; }
+.tiptap-editor img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1rem 0; }
+
+/* Advice content rendering */
+.advice-content h1 { font-size: 2rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--color-primary); }
+.advice-content h2 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--color-primary); }
+.advice-content h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--color-primary-light); }
+.advice-content p { margin: 0.75rem 0; line-height: 1.8; color: var(--color-text-secondary); }
+.advice-content ul { list-style: disc; padding-left: 1.5rem; margin: 0.75rem 0; }
+.advice-content ol { list-style: decimal; padding-left: 1.5rem; margin: 0.75rem 0; }
+.advice-content li { margin: 0.375rem 0; color: var(--color-text-secondary); line-height: 1.7; }
+.advice-content strong { font-weight: 600; color: var(--color-text); }
+.advice-content blockquote {
+  border-left: 4px solid var(--color-accent);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--color-surface-alt);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.advice-content a { color: var(--color-accent); text-decoration: underline; }
+.advice-content img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.5rem 0; }
+
+/* Toast animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.toast-enter { animation: slideIn 0.3s ease-out forwards; }
+.toast-exit { animation: slideOut 0.3s ease-in forwards; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
